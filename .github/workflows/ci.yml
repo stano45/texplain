@@ -81,12 +81,17 @@ jobs:
           TEXPLAIN: ${{ github.workspace }}/target/release/texplain
         run: ./check.sh
 
+      # Pinned, not "latest". Two reasons: querying the releases API
+      # unauthenticated is rate-limited per runner IP, and the steps below
+      # assert specific alert behaviour, so a new Vale release could turn this
+      # job red for reasons that have nothing to do with this repo.
       - name: Install Vale
+        env:
+          VALE_VERSION: "3.17.1"
         run: |
-          VALE_VERSION=$(curl -sSf https://api.github.com/repos/errata-ai/vale/releases/latest \
-            | grep -o '"tag_name": *"v[^"]*"' | head -1 | sed 's/.*"v\(.*\)"/\1/')
           curl -sSfL "https://github.com/errata-ai/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz" \
             | sudo tar xz -C /usr/local/bin vale
+          vale --version
 
       - name: Sync Vale packages
         working-directory: examples/vale
