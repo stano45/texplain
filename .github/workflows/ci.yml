@@ -1,0 +1,113 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Format
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test --all-targets
+
+      - name: Doc tests
+        run: cargo test --doc
+
+  msrv:
+    name: Build on MSRV (1.85)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      # rust-toolchain.toml pins "stable" for local development and would
+      # override the toolchain requested below.
+      - name: Drop toolchain pin
+        run: rm -f rust-toolchain.toml
+
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.85"
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build
+        run: cargo build --release
+
+  deny:
+    name: Licenses and advisories
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: EmbarkStudios/cargo-deny-action@v2
+
+  example:
+    name: Vale example
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build texplain
+        run: cargo build --release
+
+      # Real publisher templates, checked for line-count preservation and
+      # leaked markup. These exercise constructs the fixtures do not.
+      - name: Check the real-world samples
+        working-directory: examples/samples
+        env:
+          TEXPLAIN: ${{ github.workspace }}/target/release/texplain
+        run: ./check.sh
+
+      - name: Install Vale
+        run: |
+          VALE_VERSION=$(curl -sSf https://api.github.com/repos/errata-ai/vale/releases/latest \
+            | grep -o '"tag_name": *"v[^"]*"' | head -1 | sed 's/.*"v\(.*\)"/\1/')
+          curl -sSfL "https://github.com/errata-ai/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz" \
+            | sudo tar xz -C /usr/local/bin vale
+
+      - name: Sync Vale packages
+        working-directory: examples/vale
+        run: vale sync
+
+      # sample.tex intentionally contains prose violations, so a non-zero exit
+      # from Vale is expected. What we assert is that the pipeline ran end to
+      # end and rewrote the temp paths back to sample.tex.
+      - name: Lint the example
+        working-directory: examples/vale
+        env:
+          TEXPLAIN: ${{ github.workspace }}/target/release/texplain
+        run: |
+          ./vale-tex.sh sample.tex | tee alerts.txt || true
+          grep -q "^sample\.tex" alerts.txt \
+            || { echo "expected Vale alerts reported against sample.tex"; exit 1; }
+
+      # The end-to-end proof: every alert on the real publisher templates must
+      # land on prose the stripper actually produced, at the span Vale reports.
+      - name: Verify alerts against the real-world templates
+        working-directory: examples
+        env:
+          TEXPLAIN: ${{ github.workspace }}/target/release/texplain
+        run: ./verify.sh

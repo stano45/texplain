@@ -1,0 +1,6 @@
+extends: existence
+message: "Avoid using the -ing form in a subordinate clause after a comma ('%s'). Consider rewriting with a coordinate clause or separate sentence."
+level: warning
+ignorecase: true
+raw:
+  - ',\s+(?!(?:during|everything|something|nothing|anything|string|bring|spring|ring|king|wing|sing|ping)\b)(\w+ing)\b'

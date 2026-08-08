@@ -1,0 +1,88 @@
+extends: existence
+message: "Avoid conversational, informal, academic jargon, transition/subordinate connectors, or common AI-slop vocabulary ('%s'). Use a more direct or common alternative."
+level: warning
+ignorecase: true
+tokens:
+  - sharpest
+  - headline
+  - substrate
+  - thereby
+  - whereas
+  - path of least resistance
+  - promise to
+  - point of
+  - smarter
+  - solved long ago
+  - first-class way
+  - quiet tenants
+  - quieter peers
+  - closing the gap
+  - closes the gap
+  - seamless
+  - seamlessly
+  - delve
+  - dive into
+  - game-changer
+  - groundbreaking
+  - revolutionary
+  - testament
+  - tapestry
+  - beacon
+  - essentially
+  - basically
+  - elevate
+  - paves the way
+  - pave the way
+  - revolutionize
+  - meticulously
+  - meticulous
+  - demystify
+  - paramount
+  - rapid advancement
+  - at the forefront
+  - key takeaway
+  - dynamic landscape
+  - paradigm shift
+  - notably
+  - significantly
+  - actually
+  - simply
+  - crucial
+  - vital
+  - essential
+  - plumbing
+  - remedy
+  - quirk
+  - opaque
+  - picture
+  - story
+  - mental model
+  - notion
+  - bite
+  - bites
+  - slack
+  - moving parts
+  - under the hood
+  - at its core
+  - boils down
+  - faithfully
+  - genuinely
+  - knob
+  - leverage
+  - utilize
+  - robust
+  - powerful
+  - showcase
+  - unlock
+  - empower
+  - streamline
+  - facilitate
+  - myriad
+  - plethora
+  - holistic
+  - cornerstone
+  - pivotal
+  - realm
+  - state-of-the-art
+  - coordinator
+  - acute

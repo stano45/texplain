@@ -1,0 +1,14 @@
+extends: existence
+message: "Avoid em dashes, en dashes, and semicolons ('%s'). Split the sentence with a period, or use 'to' for a range."
+link: https://docs.microsoft.com/en-us/style-guide/punctuation/dashes-hyphens/em-dashes
+level: error
+nonword: true
+# Order matters: tokens become one regex alternation, and the first match wins.
+# '---' must precede '--' so an em dash is reported once, not as '--' plus a
+# stray hyphen.
+tokens:
+  - '---'
+  - '--'
+  - '—'
+  - '–'
+  - ';'

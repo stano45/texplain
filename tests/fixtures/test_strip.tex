@@ -1,0 +1,111 @@
+% Minimal compilable .tex to stress-test LaTeX stripping (line numbers, remnants, nested commands).
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=3cm]{geometry}
+\usepackage{eso-pic}
+\usepackage{hyperref}
+\usepackage{cleveref}
+
+\newcommand{\projectTitle}{Test Thesis Title}
+\newcommand{\authors}{A. Author}
+\newcommand{\matrikel}{123456}
+\newcommand{\authorEmail}{author@example.de}
+\newcommand{\supervisor}{S. Supervisor}
+\newcommand{\examinera}{E. One}
+\newcommand{\examinerb}{E. Two}
+\newcommand{\projectYear}{2026}
+\newcommand{\facultyName}{Faculty}
+\newcommand{\departmentName}{Department}
+
+\begin{document}
+
+\linespread{1.2} % set spacing (for title page; we reset this later)
+{\sffamily\color{white}\raggedright\setlength{\parindent}{0cm}\large
+\AddToShipoutPicture*{
+    \put(-4,0){
+        \parbox[b][\paperheight]{\paperwidth}{%
+            \vfill
+            \centering
+            \vfill
+        }
+    }
+}
+
+\vfill
+\vspace*{5cm}
+
+{\huge\textbf{\projectTitle}\par}
+\vspace*{0.5cm}
+\textbf{Master's Thesis}      \\
+\vspace*{2cm}
+\textbf{Author}               \\
+\authors              \\
+\matrikel                     \\
+\authorEmail                  \\
+\vspace*{1cm}
+\textbf{Advisor}              \\
+\supervisor                   \\
+\vspace*{1cm}
+\textbf{Examiners}            \\
+\examinera                    \\
+\examinerb
+
+\vfill
+
+\textbf{Technische Universit\"at Berlin, \projectYear} \\
+\small{\facultyName \\
+    \departmentName}
+\vspace{1cm}
+}
+
+\thispagestyle{empty}
+\clearpage
+
+% reset spacing for the rest of the document
+\linespread{1}
+
+\vspace*{\fill}
+\begin{centering}
+    {\huge\textbf{\projectTitle}\par}
+    \vspace{1cm}
+    \large{Master's Thesis}\\
+    \vspace{1cm}
+    Submitted by:\\
+    \authors\\
+    \matrikel                     \\
+    \authorEmail                  \\
+    \vspace{1cm}
+    Technische Universit\"at Berlin\\
+    \facultyName \\
+    \departmentName \\
+    \vspace{1cm}
+    \projectYear\\
+
+\end{centering}
+
+\vspace*{\fill}
+\thispagestyle{empty}
+\clearpage
+
+\section*{Stress section}
+\label{sec:stress}
+Prose with nested commands: \textbf{\emph{bold and italic}} and optional args.
+A citation looks like \cite{key99} and a ref to \cref{sec:stress}.
+Inline comment here % this part must be stripped
+and more prose after the comment.
+z.~B.~abbreviation and 15.\ Februar with escaped space.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{graphs/foo.pdf}
+    \caption{A one-line caption inside a float.}
+    \label{fig:foo}
+\end{figure}
+\begin{table}[t]
+    \caption{A caption that spans
+        two source lines.}
+    \begin{tabular}{ll}
+        a & b \\
+    \end{tabular}
+\end{table}
+\end{document}

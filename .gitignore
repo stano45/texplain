@@ -1,0 +1,23 @@
+/target
+
+# Editor / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Debug
+*.pdb
+
+# Coverage / profiling
+*.profraw
+lcov.info
+tarpaulin-report.html
+
+# Vale packages fetched by `vale sync` (only the ai-slop style is checked in)
+/examples/vale/styles/*
+!/examples/vale/styles/ai-slop/
+!/examples/vale/styles/config/
+/examples/vale/alerts.txt

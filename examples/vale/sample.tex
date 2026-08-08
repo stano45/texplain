@@ -1,0 +1,51 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+
+\title{A Sample Paper}
+\author{
+  Jane Doe \\
+  Example University
+}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Prior work~\cite{smith2020} shows that the na\"ive approach is slow.
+% This comment is dropped before linting.
+We revisit it here; the results are surprising.
+The system, leveraging a robust pipeline, reduces latency by 40\%.
+
+\begin{equation}
+  \label{eq:latency}
+  L = \frac{n}{r} + \delta
+\end{equation}
+
+Equation~\eqref{eq:latency} gives the closed form.
+
+\begin{table}[t]
+  \centering
+  \begin{tabular}{lr}
+    \toprule
+    Variant & Latency \\
+    \midrule
+    Baseline & 120 \\
+    Ours & 72 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Latency comparison --- lower is better.}
+  \label{tab:latency}
+\end{table}
+
+\section{Conclusion}
+
+We showed that a very long sentence which keeps going and going and going well past
+the point where any reader could reasonably be expected to follow it is exactly the
+kind of thing a linter should catch for you.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
